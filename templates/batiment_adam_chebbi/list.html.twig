@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Batiment List{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+    .batiment-entry { margin-bottom: 1.5rem; }
+    .batiment-actions a { margin-right: 10px; text-decoration: none; }
+</style>
+
+<div class="example-wrapper">
+    <h1>BatimentAdamChebbi List</h1>
+    <a href="{{ path('app_batiment_adam_chebbi_create') }}">Create New Batiment</a>
+    
+    <div>
+    {# Initialize a variable to sum up the floors. #}
+    {% set totalFloors = 0 %}
+
+    {# Loop through each batiment entity. #}
+    {% for batiment in batimentadamchebbi %}
+        <div class="batiment-entry">
+            <p><b>Nom : </b> {{ batiment.nom }} </p>
+            <p><b>Nombre d'étages : </b> {{ batiment.nbEtage }} </p>
+            <p><b>Date de Construction : </b> {{ batiment.dateConstruction ? batiment.dateConstruction|date('Y-m-d') : '' }} </p>
+            <p><b>Disponible : </b> {{ batiment.disponible }} </p>
+            <div class="batiment-actions">
+                <a href="{{ path('app_BatimentAdamChebbi_details', { id : batiment.id })}}">Details</a>
+                <a href="{{ path('app_batiment_adam_chebbi_update', { id : batiment.id })}}">Update</a>
+                <a href="{{ path('app_batiment_adam_chebbi_delete', { id : batiment.id })}}">Delete</a>
+            </div>
+        </div><hr>
+        {# Add the number of floors of the current batiment to the total. #}
+        {% set totalFloors = totalFloors + batiment.nbEtage %}
+    {% endfor %}
+    </div>
+
+    <div>
+        <p><b>Total Number of Batiments : </b> {{ batimentadamchebbi|length }} </p>
+        <p><b>Total Number of Floors : </b> {{ totalFloors }} </p>
+    </div>
+</div>
+{% endblock %}
+
